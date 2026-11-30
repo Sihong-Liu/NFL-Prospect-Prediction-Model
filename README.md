@@ -31,3 +31,10 @@ Step 8: Find out which stats mattered most. Look at the weights from the simple 
 Step 9: Make charts. One chart comparing the computer to the scouts, and one showing the most important stats for each position.
 
 Step 10: Write the report and clean up GitHub. Explain each step above, show the charts, and list what didn't work. Add a README that explains how to run the code.
+
+| Member | Responsibility | Handoff |
+|---|---|---|
+| **Ben** | **Data preparation and labels.** Prepare one row per player, standardize the pre-draft features, and create the success label: at least three seasons as a primary starter or at least one Pro Bowl. | A historical player table and a list of model input columns. Use the same column names and units for the 2025–2026 prospect data. |
+| **Kevin** | **Model training.** Train logistic regression and gradient boosting on the **2017–2018** classes. Generate a success probability from each model for every **2019–2020** test player. | Two saved model pipelines, a table of test predictions keyed by player, and feature importance values for your charts. |
+| **Cole** | **Scouting baseline and evaluation.** Rank the test players by actual draft pick within each class. Compare that ranking with both models on the same players using an agreed metric, such as how many successful players each ranking places in its top 20. | A comparison table for your charts and a short interpretation for the report. |
+| **Sihong** | **Prediction pipeline and visualization.** Load Kevin’s saved pipelines, score the **2025–2026** prospects, and rank them within each class. Turn Cole’s comparison table and Kevin’s feature importance values into figures. | A runnable prediction script or notebook, a prospect rankings CSV, and report figures. |
