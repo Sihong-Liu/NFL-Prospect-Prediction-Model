@@ -11,9 +11,14 @@ Fill in blank values so the computer doesn't crash on them.
 
 Step 4: Split the players into groups by draft year.
 
-Practice group (drafted 1987–2014): the computer learns from these.
-Exam group (drafted 2018–2019): the computer has never seen these. You test it on them at the end, like a final exam.
-Prospects (drafted 2020 and later): their careers are too short to grade yet, so you just let the computer rank them.
+Use the `group` column from Ben's `success_label_and_inputs.ipynb`.
+
+| Group | Draft classes | Use |
+|---|---|---|
+| train | 1987-2014 | Fit preprocessing and models on the training data. |
+| tune | 2015-2017 | Choose model settings using labeled players. |
+| test | 2018-2019 | Evaluate the final models against draft order on the same labeled players. |
+| prospect | 2020 onward | Rank players within each class. Ben's historical export covers 2020-2024. Sihong's prediction deliverable covers 2025-2026. |
 
 Step 5: Set up the "real scouts" score to compare against. Draft position is the scouts' opinion: a 1st overall pick is who scouts thought was best. Your computer's guesses get compared against that.
 
@@ -35,6 +40,6 @@ Step 10: Write the report and clean up GitHub. Explain each step above, show the
 | Member | Responsibility | Handoff |
 |---|---|---|
 | **Ben** | **Data preparation and labels.** Prepare one row per player, standardize the pre-draft features, and create the success label: at least three seasons as a primary starter or at least one Pro Bowl. | A historical player table and a list of model input columns. Use the same column names and units for the 2025–2026 prospect data. |
-| **Kevin** | **Model training.** Train logistic regression and gradient boosting on the **2017–2018** classes. Generate a success probability from each model for every **2019–2020** test player. | Two saved model pipelines, a table of test predictions keyed by player, and feature importance values for your charts. |
-| **Cole** | **Scouting baseline and evaluation.** Rank the test players by actual draft pick within each class. Compare that ranking with both models on the same players using an agreed metric, such as how many successful players each ranking places in its top 20. | A comparison table for your charts and a short interpretation for the report. |
+| **Kevin** | **Model training.** Train logistic regression and gradient boosting on the **1987-2014** classes and tune on **2015-2017**. Generate a success probability from each model for every **2018-2019** test player. | Two saved model pipelines, a table of test predictions keyed by player, and feature importance values for your charts. |
+| **Cole** | **Scouting baseline and evaluation.** Rank the **2018-2019** test players by actual draft pick within each class. Compare that ranking with both models on the same players using an agreed metric, such as how many successful players each ranking places in its top 20. | A comparison table for your charts and a short interpretation for the report. |
 | **Sihong** | **Prediction pipeline and visualization.** Load Kevin’s saved pipelines, score the **2025–2026** prospects, and rank them within each class. Turn Cole’s comparison table and Kevin’s feature importance values into figures. | A runnable prediction script or notebook, a prospect rankings CSV, and report figures. |
