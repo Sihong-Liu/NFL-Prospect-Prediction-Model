@@ -218,3 +218,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[codz]
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Jupyter temporary files
+*.ipynb_checkpoints/
+
+
+
+
