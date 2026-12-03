@@ -83,7 +83,11 @@ def best_spec(tuning, family):
 
 def fit_final(spec, train, tune):
     rows = pd.concat([train, tune])
-    return build(spec).fit(rows[FEATURES], rows[LABEL])
+    model = build(spec).fit(rows[FEATURES], rows[LABEL])
+    if spec["family"] == "tree":
+        # Parallel predict_proba sums trees in completion order, so probabilities would differ between runs.
+        model[-1].set_params(n_jobs=1)
+    return model
 
 
 def feature_importance(tree_model, logistic_model):

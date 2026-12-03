@@ -45,3 +45,8 @@ def test_feature_importance_keeps_all_empty_columns_aligned():
     assert list(importance.index) == FEATURES
     assert importance["tree_importance"].idxmax() == "40_yard"
     assert importance.loc["40_yard", "logistic_coefficient"] < 0
+
+
+def test_fit_final_tree_predicts_single_threaded():
+    tree = fit_final({"family": "tree", "model_name": "extra_trees", "min_samples_leaf": 5}, synthetic(300, 0), synthetic(120, 1))
+    assert tree[-1].n_jobs == 1
