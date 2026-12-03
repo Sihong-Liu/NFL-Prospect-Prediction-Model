@@ -1,0 +1,10 @@
+position,tree_model,min_samples_leaf,logistic_C
+QB,extra_trees,10,0.1
+RB,extra_trees,10,10.0
+WR,random_forest,2,10.0
+TE,random_forest,2,1.0
+OL,extra_trees,10,0.1
+DL,extra_trees,10,0.1
+LB,extra_trees,10,0.01
+DB,random_forest,5,10.0
+ST,extra_trees,5,0.01
