@@ -43,3 +43,36 @@ Step 10: Write the report and clean up GitHub. Explain each step above, show the
 | **Kevin** | **Model training.** Train logistic regression and gradient boosting on the **1987-2014** classes and tune on **2015-2017**. Generate a success probability from each model for every **2018-2019** test player. | Two saved model pipelines, a table of test predictions keyed by player, and feature importance values for your charts. |
 | **Cole** | **Scouting baseline and evaluation.** Rank the **2018-2019** test players by actual draft pick within each class. Compare that ranking with both models on the same players using an agreed metric, such as how many successful players each ranking places in its top 20. | A comparison table for your charts and a short interpretation for the report. |
 | **Sihong** | **Prediction pipeline and visualization.** Load Kevin’s saved pipelines, score the **2025–2026** prospects, and rank them within each class. Turn Cole’s comparison table and Kevin’s feature importance values into figures. | A runnable prediction script or notebook, a prospect rankings CSV, and report figures. |
+
+## Success models: how to run
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q
+python train_success_models.py
+```
+
+The script trains one model per position (QB, RB, WR, TE, OL, DL, LB, DB, ST) on the `successful` label from `nfl_data_labeled.csv`. It fits on `train` (1987-2014), picks the model and settings on `tune` (2015-2017) by average precision, refits on train + tune, and evaluates once on `test` (2018-2019). Inputs are the 32 pre-draft columns from `success_label_and_inputs.ipynb`; `year`, `age` and `draft_pick` are not model inputs.
+
+| File in `outputs/success_models/` | Contents |
+|---|---|
+| `tune_results.csv` | Average precision on the tune classes for every candidate model |
+| `model_choices.csv` | Selected tree model and logistic regression settings per position |
+| `feature_importance.csv` | Tree importances and logistic regression coefficients per position |
+| `test_predictions.csv` | 2018-2019 players with model probabilities, scout score and true label |
+| `scout_comparison_by_position.csv` | Successful players in each ranking's top 10, per position and class |
+| `scout_comparison_by_position_drafted_only.csv` | Same comparison restricted to drafted players |
+| `scout_comparison_full_class.csv` | Successful players in each ranking's top 20 across the whole class |
+| `prospect_rankings.csv` | 2020-2024 players ranked within position and class |
+
+Saved models go to `models/success/{POSITION}.joblib` and are not committed; rerun the script to regenerate them. Each file is a dict with `tree`, `logistic` and `features`:
+
+```python
+import joblib
+bundle = joblib.load("models/success/WR.joblib")
+probabilities = bundle["tree"].predict_proba(prospects[bundle["features"]])[:, 1]
+```
+
+Undrafted players are labeled unsuccessful by definition, which gives draft order a built-in advantage. Report the drafted-only comparison alongside the full one.
