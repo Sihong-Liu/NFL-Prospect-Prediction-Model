@@ -1,8 +1,9 @@
 position,selected_model
 DB,random_forest
-DL,extra_trees
+DL,random_forest
 LB,extra_trees
+OL,extra_trees
 QB,random_forest
 RB,extra_trees
-TE,extra_trees
-WR,extra_trees
+TE,random_forest
+WR,random_forest
