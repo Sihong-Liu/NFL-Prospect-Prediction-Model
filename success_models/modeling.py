@@ -54,10 +54,18 @@ def build(spec):
     return make_logistic(spec["C"])
 
 
+def fit(spec, rows):
+    model = build(spec).fit(rows[FEATURES], rows[LABEL])
+    if spec["family"] == "tree":
+        # Parallel predict_proba sums trees in completion order, so probabilities would differ between runs.
+        model[-1].set_params(n_jobs=1)
+    return model
+
+
 def tune_position(train, tune):
     rows = []
     for spec in candidate_specs():
-        model = build(spec).fit(train[FEATURES], train[LABEL])
+        model = fit(spec, train)
         proba = model.predict_proba(tune[FEATURES])[:, 1]
         has_positive = tune[LABEL].sum() > 0
         rows.append({
@@ -82,12 +90,7 @@ def best_spec(tuning, family):
 
 
 def fit_final(spec, train, tune):
-    rows = pd.concat([train, tune])
-    model = build(spec).fit(rows[FEATURES], rows[LABEL])
-    if spec["family"] == "tree":
-        # Parallel predict_proba sums trees in completion order, so probabilities would differ between runs.
-        model[-1].set_params(n_jobs=1)
-    return model
+    return fit(spec, pd.concat([train, tune]))
 
 
 def feature_importance(tree_model, logistic_model):
