@@ -62,7 +62,7 @@ def main(data_path, output_dir, model_dir):
 
     score_columns = ["tree_proba", "logistic_proba", "scout_score"]
     by_position = compare_within_position(test_predictions, score_columns, k=10)
-    # Undrafted players are labeled unsuccessful by definition, which favors draft order.
+    # Retain the drafted-only export for compatibility; all test rows are now drafted.
     by_position_drafted = compare_within_position(test_predictions[test_predictions["drafted"]], score_columns, k=10)
     full_class = compare_full_class(test_predictions, ["tree_proba", "logistic_proba"], k=20)
 

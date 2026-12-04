@@ -29,7 +29,7 @@ GRADED_GROUPS = ["train", "tune", "test"]
 
 def load_labeled(path="nfl_data_labeled.csv"):
     df = pd.read_csv(Path(path))
-    missing = [column for column in FEATURES + [LABEL, "group", "simple_pos", "draft_pick", "year"]
+    missing = [column for column in FEATURES + [LABEL, "group", "simple_pos", "drafted", "draft_pick", "year"]
                if column not in df.columns]
     if missing:
         raise ValueError(f"Missing columns in {path}: {missing}")
@@ -40,7 +40,7 @@ def load_labeled(path="nfl_data_labeled.csv"):
 def split_groups(df):
     splits = {}
     for group in GRADED_GROUPS:
-        rows = df[(df["group"] == group) & df[LABEL].notna()].copy()
+        rows = df[(df["group"] == group) & df["drafted"].eq(True) & df[LABEL].notna()].copy()
         rows[LABEL] = rows[LABEL].astype(int)
         splits[group] = rows
     splits["prospect"] = df[df["group"] == "prospect"].copy()
