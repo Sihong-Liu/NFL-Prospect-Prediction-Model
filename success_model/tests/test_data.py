@@ -11,7 +11,7 @@ def test_features_never_include_leaky_columns():
 
 
 def test_real_file_has_every_feature_and_position():
-    df = load_labeled("nfl_data_labeled.csv")
+    df = load_labeled()
     assert set(FEATURES) <= set(df.columns)
     assert set(POSITIONS) == set(df["simple_pos"].unique())
 
@@ -41,7 +41,7 @@ def test_load_labeled_requires_drafted_column(tmp_path):
 
 
 def test_real_split_sizes_match_group_definition():
-    splits = split_groups(load_labeled("nfl_data_labeled.csv"))
+    splits = split_groups(load_labeled())
     assert splits["train"]["year"].between(1987, 2014).all()
     assert splits["tune"]["year"].between(2015, 2017).all()
     assert splits["test"]["year"].between(2018, 2019).all()
@@ -49,7 +49,7 @@ def test_real_split_sizes_match_group_definition():
 
 
 def test_real_training_and_evaluation_rows_are_drafted_and_labeled():
-    df = load_labeled("nfl_data_labeled.csv")
+    df = load_labeled()
     splits = split_groups(df)
     for group in ["train", "tune", "test"]:
         expected = df[df["group"].eq(group) & df["drafted"].eq(True) & df[LABEL].notna()]
