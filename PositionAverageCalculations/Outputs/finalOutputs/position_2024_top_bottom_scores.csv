@@ -1,14 +1,14 @@
 year,position,stat,ranking,rank,name,college,predicted_score
-2024,DB,def_int,Bottom,1,Kamari Lassiter,Georgia,-58.37644133826477
+2024,DB,def_int,Bottom,1,Kamari Lassiter,Georgia,-58.376441338264755
 2024,DB,def_int,Bottom,2,Marcellas Dial,South Carolina,-53.408481285414084
 2024,DB,def_int,Bottom,3,Kool-Aid McKinstry,Alabama,-53.22999715741497
-2024,DB,def_int,Bottom,4,Kalen King,Penn State,-51.644411154195176
+2024,DB,def_int,Bottom,4,Kalen King,Penn State,-51.64441115419518
 2024,DB,def_int,Bottom,5,Demani Richardson,Texas A&M,-51.17279074866307
-2024,DB,def_int,Top,1,Nate Wiggins,Clemson,-3.0711731629864687
-2024,DB,def_int,Top,2,M.J. Devonshire,Pittsburgh,-12.74392717760746
-2024,DB,def_int,Top,3,Calen Bullock,Southern California,-15.57752079358098
+2024,DB,def_int,Top,1,Nate Wiggins,Clemson,-3.0711731629864616
+2024,DB,def_int,Top,2,M.J. Devonshire,Pittsburgh,-12.743927177607464
+2024,DB,def_int,Top,3,Calen Bullock,Southern California,-15.577520793580977
 2024,DB,def_int,Top,4,Jaylon Carlies,Missouri,-16.30822805606946
-2024,DB,def_int,Top,5,Cam Hart,Notre Dame,-18.09893986188247
+2024,DB,def_int,Top,5,Cam Hart,Notre Dame,-18.098939861882464
 2024,DB,pro_bowls,Bottom,1,Kamari Lassiter,Georgia,-94.22298052719981
 2024,DB,pro_bowls,Bottom,2,Kalen King,Penn State,-89.29733158197888
 2024,DB,pro_bowls,Bottom,3,Caelen Carson,Wake Forest,-89.03720945311755
@@ -16,69 +16,69 @@ year,position,stat,ranking,rank,name,college,predicted_score
 2024,DB,pro_bowls,Bottom,5,Nehemiah Pritchett,Auburn,-86.43512571683931
 2024,DB,pro_bowls,Top,1,Nate Wiggins,Clemson,103.17746834346482
 2024,DB,pro_bowls,Top,2,Tyler Owens,Texas Tech,33.114328785893285
-2024,DB,pro_bowls,Top,3,Dominique Hampton,Washington,10.65901682284143
-2024,DB,pro_bowls,Top,4,Khyree Jackson,Oregon,7.745422958869398
-2024,DB,pro_bowls,Top,5,Cam Hart,Notre Dame,3.6021151633251094
+2024,DB,pro_bowls,Top,3,Dominique Hampton,Washington,10.659016822841409
+2024,DB,pro_bowls,Top,4,Khyree Jackson,Oregon,7.745422958869376
+2024,DB,pro_bowls,Top,5,Cam Hart,Notre Dame,3.6021151633251023
 2024,DL,pro_bowls,Bottom,1,Myles Murphy,North Carolina,-94.94321652337894
 2024,DL,pro_bowls,Bottom,2,Zion Logue,Georgia,-91.86152962472595
 2024,DL,pro_bowls,Bottom,3,McKinnley Jackson,Texas A&M,-86.77784491031608
 2024,DL,pro_bowls,Bottom,4,Leonard Taylor,Miami (FL),-86.02872177229995
 2024,DL,pro_bowls,Bottom,5,Marcus Harris,Auburn,-84.32924889691171
 2024,DL,pro_bowls,Top,1,Mekhi Wingo,Louisiana State,66.31711149899145
-2024,DL,pro_bowls,Top,2,Bralen Trice,Washington,18.43092582089632
-2024,DL,pro_bowls,Top,3,Braden Fiske,Florida State,16.30332575425524
-2024,DL,pro_bowls,Top,4,Byron Murphy,Texas,-11.78541204535967
-2024,DL,pro_bowls,Top,5,Laiatu Latu,UCLA,-13.08044875545498
-2024,DL,sacks,Bottom,1,Myles Murphy,North Carolina,-66.07985248982386
+2024,DL,pro_bowls,Top,2,Bralen Trice,Washington,18.43092582089629
+2024,DL,pro_bowls,Top,3,Braden Fiske,Florida State,16.303325754255255
+2024,DL,pro_bowls,Top,4,Byron Murphy,Texas,-11.785412045359664
+2024,DL,pro_bowls,Top,5,Laiatu Latu,UCLA,-13.080448755454988
+2024,DL,sacks,Bottom,1,Myles Murphy,North Carolina,-66.07985248982388
 2024,DL,sacks,Bottom,2,McKinnley Jackson,Texas A&M,-64.46128539969479
-2024,DL,sacks,Bottom,3,Zion Logue,Georgia,-63.12031557184313
+2024,DL,sacks,Bottom,3,Zion Logue,Georgia,-63.12031557184314
 2024,DL,sacks,Bottom,4,Michael Hall,Ohio State,-61.202252897450514
-2024,DL,sacks,Bottom,5,Marcus Harris,Auburn,-59.24457620589912
-2024,DL,sacks,Top,1,Laiatu Latu,UCLA,27.868707818781026
+2024,DL,sacks,Bottom,5,Marcus Harris,Auburn,-59.24457620589913
+2024,DL,sacks,Top,1,Laiatu Latu,UCLA,27.868707818781033
 2024,DL,sacks,Top,2,Eric Watts,Connecticut,24.886941698434057
-2024,DL,sacks,Top,3,Myles Cole,Texas Tech,21.101587826534335
-2024,DL,sacks,Top,4,Javontae Jean-Baptiste,Notre Dame,20.554468846601537
-2024,DL,sacks,Top,5,Jared Verse,Florida State,19.706273848939674
+2024,DL,sacks,Top,3,Myles Cole,Texas Tech,21.10158782653434
+2024,DL,sacks,Top,4,Javontae Jean-Baptiste,Notre Dame,20.554468846601523
+2024,DL,sacks,Top,5,Jared Verse,Florida State,19.70627384893968
 2024,DL,tackles_solo,Bottom,1,Myles Murphy,North Carolina,-100.00000000000003
 2024,DL,tackles_solo,Bottom,2,Jared Verse,Florida State,-99.56565656565661
 2024,DL,tackles_solo,Bottom,3,McKinnley Jackson,Texas A&M,-98.59769119769128
 2024,DL,tackles_solo,Bottom,4,Fabien Lovett,Florida State,-98.55444247110921
 2024,DL,tackles_solo,Bottom,5,David Ugwoegbu,Houston,-97.6842178765138
-2024,DL,tackles_solo,Top,1,Mekhi Wingo,Louisiana State,501.04447327533114
+2024,DL,tackles_solo,Top,1,Mekhi Wingo,Louisiana State,501.0444732753312
 2024,DL,tackles_solo,Top,2,Braden Fiske,Florida State,293.50571057837834
-2024,DL,tackles_solo,Top,3,Byron Murphy,Texas,146.13344875463576
-2024,DL,tackles_solo,Top,4,Myles Cole,Texas Tech,82.32416225749523
-2024,DL,tackles_solo,Top,5,Tyler Davis,Clemson,63.34475490934113
+2024,DL,tackles_solo,Top,3,Byron Murphy,Texas,146.13344875463568
+2024,DL,tackles_solo,Top,4,Myles Cole,Texas Tech,82.32416225749537
+2024,DL,tackles_solo,Top,5,Tyler Davis,Clemson,63.34475490934111
 2024,LB,def_int,Bottom,1,Junior Colson,Michigan,-36.25174670346771
-2024,LB,def_int,Bottom,2,TyRon Hopper,Missouri,-33.4845427598583
-2024,LB,def_int,Bottom,3,Michael Barrett,Michigan,-31.6329592631211
+2024,LB,def_int,Bottom,2,TyRon Hopper,Missouri,-33.48454275985831
+2024,LB,def_int,Bottom,3,Michael Barrett,Michigan,-31.63295926312111
 2024,LB,def_int,Bottom,4,Jontrey Hunter,Georgia State,-30.56040105245713
-2024,LB,def_int,Bottom,5,JD Bertrand,Notre Dame,-30.426081882800766
-2024,LB,def_int,Top,1,Payton Wilson,North Carolina State,28.566560600595828
+2024,LB,def_int,Bottom,5,JD Bertrand,Notre Dame,-30.42608188280075
+2024,LB,def_int,Top,1,Payton Wilson,North Carolina State,28.566560600595807
 2024,LB,def_int,Top,2,Edgerrin Cooper,Texas A&M,9.770091094453397
-2024,LB,def_int,Top,3,Darius Muasau,UCLA,8.428619393118966
-2024,LB,def_int,Top,4,Jordan Magee,Temple,6.773649415701355
-2024,LB,def_int,Top,5,Kalen DeLoach,Florida State,5.11357290325199
+2024,LB,def_int,Top,3,Darius Muasau,UCLA,8.42861939311897
+2024,LB,def_int,Top,4,Jordan Magee,Temple,6.773649415701348
+2024,LB,def_int,Top,5,Kalen DeLoach,Florida State,5.113572903252001
 2024,LB,pro_bowls,Bottom,1,JD Bertrand,Notre Dame,-72.9087265087129
 2024,LB,pro_bowls,Bottom,2,Aaron Casey,Indiana,-70.03378002725708
 2024,LB,pro_bowls,Bottom,3,Tommy Eichenberg,Ohio State,-67.10697131059497
 2024,LB,pro_bowls,Bottom,4,Jontrey Hunter,Georgia State,-64.79276544518387
-2024,LB,pro_bowls,Bottom,5,Steele Chambers,Ohio State,-64.50313931765446
+2024,LB,pro_bowls,Bottom,5,Steele Chambers,Ohio State,-64.50313931765444
 2024,LB,pro_bowls,Top,1,Payton Wilson,North Carolina State,45.7344643716017
-2024,LB,pro_bowls,Top,2,Dallas Turner,Alabama,36.93407872450616
-2024,LB,pro_bowls,Top,3,Chris Braswell,Alabama,12.875555630349886
-2024,LB,pro_bowls,Top,4,Darius Muasau,UCLA,8.405234520174496
-2024,LB,pro_bowls,Top,5,Javon Solomon,Troy (AL),2.424318682204582
+2024,LB,pro_bowls,Top,2,Dallas Turner,Alabama,36.93407872450617
+2024,LB,pro_bowls,Top,3,Chris Braswell,Alabama,12.875555630349893
+2024,LB,pro_bowls,Top,4,Darius Muasau,UCLA,8.405234520174503
+2024,LB,pro_bowls,Top,5,Javon Solomon,Troy (AL),2.424318682204575
 2024,LB,sacks,Bottom,1,JD Bertrand,Notre Dame,-53.330065482606926
 2024,LB,sacks,Bottom,2,TyRon Hopper,Missouri,-49.630827312497736
-2024,LB,sacks,Bottom,3,Michael Barrett,Michigan,-49.27355206288781
+2024,LB,sacks,Bottom,3,Michael Barrett,Michigan,-49.273552062887816
 2024,LB,sacks,Bottom,4,Tatum Bethune,Florida State,-43.87649231705157
-2024,LB,sacks,Bottom,5,Jeremiah Trotter,Clemson,-40.00875609264962
-2024,LB,sacks,Top,1,Dallas Turner,Alabama,84.93785703657848
+2024,LB,sacks,Bottom,5,Jeremiah Trotter,Clemson,-40.008756092649605
+2024,LB,sacks,Top,1,Dallas Turner,Alabama,84.93785703657846
 2024,LB,sacks,Top,2,Chris Braswell,Alabama,46.08910860406236
-2024,LB,sacks,Top,3,Gabriel Murphy,UCLA,2.724857181564426
-2024,LB,sacks,Top,4,Nathaniel Watson,Mississippi State,-7.010241764873788
-2024,LB,sacks,Top,5,Mohamed Kamara,Colorado State,-11.529003418409859
+2024,LB,sacks,Top,3,Gabriel Murphy,UCLA,2.7248571815644222
+2024,LB,sacks,Top,4,Nathaniel Watson,Mississippi State,-7.01024176487379
+2024,LB,sacks,Top,5,Mohamed Kamara,Colorado State,-11.52900341840986
 2024,OL,pro_bowls,Bottom,1,Prince Pines,Tulane (LA),-79.76948112677732
 2024,OL,pro_bowls,Bottom,2,Kingsley Eguakun,Florida,-79.44059064488982
 2024,OL,pro_bowls,Bottom,3,Andrew Raym,Oklahoma,-75.71526449828045
@@ -88,145 +88,145 @@ year,position,stat,ranking,rank,name,college,predicted_score
 2024,OL,pro_bowls,Top,2,Tylan Grable,Central Florida,98.16212804757073
 2024,OL,pro_bowls,Top,3,Frank Crum,Wyoming,77.37710785963337
 2024,OL,pro_bowls,Top,4,Troy Fautanu,Washington,77.10544307594834
-2024,OL,pro_bowls,Top,5,Mason McCormick,South Dakota State,52.89803278333537
+2024,OL,pro_bowls,Top,5,Mason McCormick,South Dakota State,52.898032783335324
 2024,QB,pass_att,Bottom,1,Devin Leary,Kentucky,-46.139895845208095
 2024,QB,pass_att,Bottom,2,J.J. McCarthy,Michigan,-44.2282669778063
 2024,QB,pass_att,Bottom,3,Sam Hartman,Notre Dame,-39.265955456334254
 2024,QB,pass_att,Bottom,4,Kedon Slovis,Brigham Young,-36.08349028598624
 2024,QB,pass_att,Bottom,5,Austin Reed,Western Kentucky,-34.96677607626187
 2024,QB,pass_att,Top,1,Michael Penix,Washington,0.6566090870285635
-2024,QB,pass_att,Top,2,Bo Nix,Oregon,-0.8534593109903952
-2024,QB,pass_att,Top,3,Jordan Travis,Florida State,-12.059861188626304
+2024,QB,pass_att,Top,2,Bo Nix,Oregon,-0.8534593109903881
+2024,QB,pass_att,Top,3,Jordan Travis,Florida State,-12.05986118862629
 2024,QB,pass_att,Top,4,Drake Maye,North Carolina,-14.93221681620674
 2024,QB,pass_att,Top,5,Caleb Williams,Southern California,-15.386250493471366
-2024,QB,pass_cmp,Bottom,1,Devin Leary,Kentucky,-47.042516932490365
+2024,QB,pass_cmp,Bottom,1,Devin Leary,Kentucky,-47.04251693249037
 2024,QB,pass_cmp,Bottom,2,J.J. McCarthy,Michigan,-45.315882491002
 2024,QB,pass_cmp,Bottom,3,Sam Hartman,Notre Dame,-40.30925776174437
-2024,QB,pass_cmp,Bottom,4,Kedon Slovis,Brigham Young,-37.286216361146195
+2024,QB,pass_cmp,Bottom,4,Kedon Slovis,Brigham Young,-37.28621636114619
 2024,QB,pass_cmp,Bottom,5,Austin Reed,Western Kentucky,-35.75127861571479
 2024,QB,pass_cmp,Top,1,Michael Penix,Washington,2.6120965323278114
 2024,QB,pass_cmp,Top,2,Bo Nix,Oregon,0.16362704549332108
-2024,QB,pass_cmp,Top,3,Jordan Travis,Florida State,-12.173993645351047
-2024,QB,pass_cmp,Top,4,Caleb Williams,Southern California,-15.461087608666865
-2024,QB,pass_cmp,Top,5,Drake Maye,North Carolina,-15.987566351466242
+2024,QB,pass_cmp,Top,3,Jordan Travis,Florida State,-12.17399364535105
+2024,QB,pass_cmp,Top,4,Caleb Williams,Southern California,-15.461087608666858
+2024,QB,pass_cmp,Top,5,Drake Maye,North Carolina,-15.987566351466239
 2024,QB,pass_int,Bottom,1,Devin Leary,Kentucky,-41.69162946081826
 2024,QB,pass_int,Bottom,2,J.J. McCarthy,Michigan,-38.90811488786773
-2024,QB,pass_int,Bottom,3,Sam Hartman,Notre Dame,-34.70979843049506
-2024,QB,pass_int,Bottom,4,Kedon Slovis,Brigham Young,-31.98825858449737
+2024,QB,pass_int,Bottom,3,Sam Hartman,Notre Dame,-34.709798430495056
+2024,QB,pass_int,Bottom,4,Kedon Slovis,Brigham Young,-31.988258584497373
 2024,QB,pass_int,Bottom,5,Austin Reed,Western Kentucky,-30.886064666350634
-2024,QB,pass_int,Top,1,Michael Penix,Washington,-0.8842791008938669
+2024,QB,pass_int,Top,1,Michael Penix,Washington,-0.8842791008938633
 2024,QB,pass_int,Top,2,Bo Nix,Oregon,-5.171982469349768
-2024,QB,pass_int,Top,3,Drake Maye,North Carolina,-11.328119864271557
+2024,QB,pass_int,Top,3,Drake Maye,North Carolina,-11.328119864271553
 2024,QB,pass_int,Top,4,Jordan Travis,Florida State,-12.91476681200956
 2024,QB,pass_int,Top,5,Caleb Williams,Southern California,-13.67497596806087
-2024,QB,pass_td,Bottom,1,J.J. McCarthy,Michigan,-49.8081973727084
+2024,QB,pass_td,Bottom,1,J.J. McCarthy,Michigan,-49.808197372708406
 2024,QB,pass_td,Bottom,2,Devin Leary,Kentucky,-49.77984290660958
-2024,QB,pass_td,Bottom,3,Sam Hartman,Notre Dame,-43.05451930598634
+2024,QB,pass_td,Bottom,3,Sam Hartman,Notre Dame,-43.05451930598635
 2024,QB,pass_td,Bottom,4,Kedon Slovis,Brigham Young,-39.373365473842355
 2024,QB,pass_td,Bottom,5,Austin Reed,Western Kentucky,-37.33143955001147
-2024,QB,pass_td,Top,1,Michael Penix,Washington,6.774216373535644
-2024,QB,pass_td,Top,2,Bo Nix,Oregon,6.2996916298493915
+2024,QB,pass_td,Top,1,Michael Penix,Washington,6.774216373535651
+2024,QB,pass_td,Top,2,Bo Nix,Oregon,6.299691629849399
 2024,QB,pass_td,Top,3,Jordan Travis,Florida State,-10.448544520414774
 2024,QB,pass_td,Top,4,Jayden Daniels,Louisiana State,-13.13504414480953
 2024,QB,pass_td,Top,5,Caleb Williams,Southern California,-15.057726005930288
 2024,QB,pass_yds,Bottom,1,Devin Leary,Kentucky,-47.728002369118904
 2024,QB,pass_yds,Bottom,2,J.J. McCarthy,Michigan,-46.08652725102095
-2024,QB,pass_yds,Bottom,3,Sam Hartman,Notre Dame,-40.81241618561948
-2024,QB,pass_yds,Bottom,4,Kedon Slovis,Brigham Young,-37.69285514352084
-2024,QB,pass_yds,Bottom,5,Austin Reed,Western Kentucky,-36.18947738892723
+2024,QB,pass_yds,Bottom,3,Sam Hartman,Notre Dame,-40.81241618561949
+2024,QB,pass_yds,Bottom,4,Kedon Slovis,Brigham Young,-37.69285514352083
+2024,QB,pass_yds,Bottom,5,Austin Reed,Western Kentucky,-36.18947738892724
 2024,QB,pass_yds,Top,1,Michael Penix,Washington,2.4884379050689986
-2024,QB,pass_yds,Top,2,Bo Nix,Oregon,0.8738624219821318
-2024,QB,pass_yds,Top,3,Jordan Travis,Florida State,-11.930457905770982
+2024,QB,pass_yds,Top,2,Bo Nix,Oregon,0.8738624219821247
+2024,QB,pass_yds,Top,3,Jordan Travis,Florida State,-11.930457905770986
 2024,QB,pass_yds,Top,4,Jayden Daniels,Louisiana State,-15.303913964455184
-2024,QB,pass_yds,Top,5,Caleb Williams,Southern California,-15.590833004063057
+2024,QB,pass_yds,Top,5,Caleb Williams,Southern California,-15.590833004063054
 2024,QB,pro_bowls,Bottom,1,J.J. McCarthy,Michigan,-65.43917359234206
-2024,QB,pro_bowls,Bottom,2,Devin Leary,Kentucky,-59.75111089263928
+2024,QB,pro_bowls,Bottom,2,Devin Leary,Kentucky,-59.75111089263929
 2024,QB,pro_bowls,Bottom,3,Sam Hartman,Notre Dame,-57.73872995557839
 2024,QB,pro_bowls,Bottom,4,Kedon Slovis,Brigham Young,-51.25506858826939
 2024,QB,pro_bowls,Bottom,5,Austin Reed,Western Kentucky,-49.11357146458386
-2024,QB,pro_bowls,Top,1,Bo Nix,Oregon,42.683923505995345
-2024,QB,pro_bowls,Top,2,Michael Penix,Washington,25.707170320987437
+2024,QB,pro_bowls,Top,1,Bo Nix,Oregon,42.6839235059953
+2024,QB,pro_bowls,Top,2,Michael Penix,Washington,25.70717032098745
 2024,QB,pro_bowls,Top,3,Jordan Travis,Florida State,9.172003233682922
-2024,QB,pro_bowls,Top,4,Jayden Daniels,Louisiana State,5.7038139809669275
+2024,QB,pro_bowls,Top,4,Jayden Daniels,Louisiana State,5.703813980966935
 2024,QB,pro_bowls,Top,5,Caleb Williams,Southern California,-5.928852563381746
 2024,QB,rush_att,Bottom,1,Devin Leary,Kentucky,-52.52391814582556
 2024,QB,rush_att,Bottom,2,J.J. McCarthy,Michigan,-38.77733001788572
 2024,QB,rush_att,Bottom,3,Sam Hartman,Notre Dame,-35.54526345882193
 2024,QB,rush_att,Bottom,4,Austin Reed,Western Kentucky,-30.89492868561459
 2024,QB,rush_att,Bottom,5,Spencer Rattler,South Carolina,-28.49972472342674
-2024,QB,rush_att,Top,1,Bo Nix,Oregon,19.164840157314437
+2024,QB,rush_att,Top,1,Bo Nix,Oregon,19.164840157314423
 2024,QB,rush_att,Top,2,Jordan Travis,Florida State,16.151389638721632
-2024,QB,rush_att,Top,3,Jayden Daniels,Louisiana State,8.967502541702387
-2024,QB,rush_att,Top,4,Drake Maye,North Carolina,7.829724441146794
+2024,QB,rush_att,Top,3,Jayden Daniels,Louisiana State,8.96750254170238
+2024,QB,rush_att,Top,4,Drake Maye,North Carolina,7.829724441146801
 2024,QB,rush_att,Top,5,Caleb Williams,Southern California,-8.180498637421284
 2024,QB,rush_td,Bottom,1,Devin Leary,Kentucky,-61.10170866916651
-2024,QB,rush_td,Bottom,2,J.J. McCarthy,Michigan,-43.61324083718958
+2024,QB,rush_td,Bottom,2,J.J. McCarthy,Michigan,-43.613240837189586
 2024,QB,rush_td,Bottom,3,Sam Hartman,Notre Dame,-39.32097485698803
 2024,QB,rush_td,Bottom,4,Spencer Rattler,South Carolina,-32.97123125934159
-2024,QB,rush_td,Bottom,5,Austin Reed,Western Kentucky,-32.92502871742413
+2024,QB,rush_td,Bottom,5,Austin Reed,Western Kentucky,-32.92502871742412
 2024,QB,rush_td,Top,1,Bo Nix,Oregon,23.480669709831304
 2024,QB,rush_td,Top,2,Jordan Travis,Florida State,19.064170374054022
-2024,QB,rush_td,Top,3,Jayden Daniels,Louisiana State,9.063747433011478
-2024,QB,rush_td,Top,4,Drake Maye,North Carolina,8.997786793912319
-2024,QB,rush_td,Top,5,Caleb Williams,Southern California,-11.247876322075061
+2024,QB,rush_td,Top,3,Jayden Daniels,Louisiana State,9.063747433011471
+2024,QB,rush_td,Top,4,Drake Maye,North Carolina,8.997786793912326
+2024,QB,rush_td,Top,5,Caleb Williams,Southern California,-11.247876322075054
 2024,QB,rush_yds,Bottom,1,Devin Leary,Kentucky,-57.44269553189518
 2024,QB,rush_yds,Bottom,2,J.J. McCarthy,Michigan,-36.919237419362474
 2024,QB,rush_yds,Bottom,3,Sam Hartman,Notre Dame,-33.36243791882906
 2024,QB,rush_yds,Bottom,4,Spencer Rattler,South Carolina,-31.05104134426456
 2024,QB,rush_yds,Bottom,5,Austin Reed,Western Kentucky,-28.10585328456185
 2024,QB,rush_yds,Top,1,Jordan Travis,Florida State,33.67464434919678
-2024,QB,rush_yds,Top,2,Bo Nix,Oregon,31.337158113608666
-2024,QB,rush_yds,Top,3,Drake Maye,North Carolina,23.35346795424698
+2024,QB,rush_yds,Top,2,Bo Nix,Oregon,31.337158113608652
+2024,QB,rush_yds,Top,3,Drake Maye,North Carolina,23.353467954246987
 2024,QB,rush_yds,Top,4,Jayden Daniels,Louisiana State,22.773946251626505
-2024,QB,rush_yds,Top,5,Caleb Williams,Southern California,-2.341365160477409
+2024,QB,rush_yds,Top,5,Caleb Williams,Southern California,-2.3413651604774195
 2024,RB,pro_bowls,Bottom,1,Trey Benson,Florida State,-86.47162865033648
 2024,RB,pro_bowls,Bottom,2,MarShawn Lloyd,Southern California,-85.8458591812202
 2024,RB,pro_bowls,Bottom,3,Keilan Robinson,Texas,-84.78376589228685
 2024,RB,pro_bowls,Bottom,4,Jonathon Brooks,Texas,-84.6941257526502
-2024,RB,pro_bowls,Bottom,5,Bucky Irving,Oregon,-83.74127995799445
-2024,RB,pro_bowls,Top,1,Emani Bailey,Texas Christian,-10.384934752461987
+2024,RB,pro_bowls,Bottom,5,Bucky Irving,Oregon,-83.74127995799446
+2024,RB,pro_bowls,Top,1,Emani Bailey,Texas Christian,-10.384934752461973
 2024,RB,pro_bowls,Top,2,Jaden Shirden,Monmouth (NJ),-16.32257823437019
-2024,RB,pro_bowls,Top,3,Cody Schrader,Missouri,-16.603687451128614
+2024,RB,pro_bowls,Top,3,Cody Schrader,Missouri,-16.60368745112862
 2024,RB,pro_bowls,Top,4,Miyan Williams,Ohio State,-20.020311569917894
 2024,RB,pro_bowls,Top,5,Jaheim Bell,Florida State,-22.259702947081202
-2024,RB,rec,Bottom,1,Jonathon Brooks,Texas,-58.393754338966644
-2024,RB,rec,Bottom,2,MarShawn Lloyd,Southern California,-53.94912424895529
+2024,RB,rec,Bottom,1,Jonathon Brooks,Texas,-58.39375433896664
+2024,RB,rec,Bottom,2,MarShawn Lloyd,Southern California,-53.9491242489553
 2024,RB,rec,Bottom,3,Keilan Robinson,Texas,-52.706788902602774
 2024,RB,rec,Bottom,4,Trey Benson,Florida State,-50.0154232105783
 2024,RB,rec,Bottom,5,Jaylen Wright,Tennessee,-49.33460077739665
 2024,RB,rec,Top,1,Emani Bailey,Texas Christian,1.6792804984410026
-2024,RB,rec,Top,2,Jaden Shirden,Monmouth (NJ),-4.9234789720904
-2024,RB,rec,Top,3,Daijun Edwards,Georgia,-11.911855797870807
+2024,RB,rec,Top,2,Jaden Shirden,Monmouth (NJ),-4.9234789720904075
+2024,RB,rec,Top,3,Daijun Edwards,Georgia,-11.911855797870814
 2024,RB,rec,Top,4,Cody Schrader,Missouri,-12.70405772096295
-2024,RB,rec,Top,5,Frank Gore,Southern Mississippi,-14.043624390491665
-2024,RB,rec_td,Bottom,1,Rasheen Ali,Marshall (WV),-1.4701851647776891
-2024,RB,rec_td,Bottom,2,Will Shipley,Clemson,1.7360889047904635
+2024,RB,rec,Top,5,Frank Gore,Southern Mississippi,-14.043624390491651
+2024,RB,rec_td,Bottom,1,Rasheen Ali,Marshall (WV),-1.470185164777682
+2024,RB,rec_td,Bottom,2,Will Shipley,Clemson,1.7360889047904564
 2024,RB,rec_td,Bottom,3,Isaiah Davis,South Dakota State,10.55979425279422
-2024,RB,rec_td,Bottom,4,Jaheim Bell,Florida State,13.105771061817542
-2024,RB,rec_td,Bottom,5,Braelon Allen,Wisconsin,15.039197557576053
-2024,RB,rec_td,Top,1,Michael Wiley,Arizona,94.13828466865121
+2024,RB,rec_td,Bottom,4,Jaheim Bell,Florida State,13.105771061817528
+2024,RB,rec_td,Bottom,5,Braelon Allen,Wisconsin,15.039197557576031
+2024,RB,rec_td,Top,1,Michael Wiley,Arizona,94.13828466865122
 2024,RB,rec_td,Top,2,Kimani Vidal,Troy (AL),92.89769840670523
 2024,RB,rec_td,Top,3,George Holani,Boise State,89.21486642790211
-2024,RB,rec_td,Top,4,Tyrone Tracy,Purdue,87.7877403958506
-2024,RB,rec_td,Top,5,Isaac Guerendo,Louisville,82.43085031608858
+2024,RB,rec_td,Top,4,Tyrone Tracy,Purdue,87.78774039585059
+2024,RB,rec_td,Top,5,Isaac Guerendo,Louisville,82.43085031608857
 2024,RB,rec_yds,Bottom,1,Jonathon Brooks,Texas,-58.349016304523424
-2024,RB,rec_yds,Bottom,2,MarShawn Lloyd,Southern California,-54.528217747420484
+2024,RB,rec_yds,Bottom,2,MarShawn Lloyd,Southern California,-54.52821774742048
 2024,RB,rec_yds,Bottom,3,Keilan Robinson,Texas,-53.684915339727134
 2024,RB,rec_yds,Bottom,4,Trey Benson,Florida State,-50.544843726682515
 2024,RB,rec_yds,Bottom,5,Jaylen Wright,Tennessee,-49.72548139060875
 2024,RB,rec_yds,Top,1,Emani Bailey,Texas Christian,3.977181891158324
-2024,RB,rec_yds,Top,2,Jaden Shirden,Monmouth (NJ),-2.7649500684606068
-2024,RB,rec_yds,Top,3,Daijun Edwards,Georgia,-10.135562118820935
-2024,RB,rec_yds,Top,4,Cody Schrader,Missouri,-11.163857088945193
-2024,RB,rec_yds,Top,5,Frank Gore,Southern Mississippi,-12.447412385252605
-2024,RB,rush_att,Bottom,1,Michael Wiley,Arizona,-66.6408542236593
+2024,RB,rec_yds,Top,2,Jaden Shirden,Monmouth (NJ),-2.7649500684605925
+2024,RB,rec_yds,Top,3,Daijun Edwards,Georgia,-10.135562118820928
+2024,RB,rec_yds,Top,4,Cody Schrader,Missouri,-11.163857088945186
+2024,RB,rec_yds,Top,5,Frank Gore,Southern Mississippi,-12.447412385252612
+2024,RB,rush_att,Bottom,1,Michael Wiley,Arizona,-66.64085422365929
 2024,RB,rush_att,Bottom,2,MarShawn Lloyd,Southern California,-64.07467755117813
 2024,RB,rush_att,Bottom,3,Keilan Robinson,Texas,-63.93021115156965
 2024,RB,rush_att,Bottom,4,Jonathon Brooks,Texas,-61.193571294678684
 2024,RB,rush_att,Bottom,5,Dylan Laube,New Hampshire,-60.376099311393816
-2024,RB,rush_att,Top,1,Rasheen Ali,Marshall (WV),-25.95013907244091
-2024,RB,rush_att,Top,2,Braelon Allen,Wisconsin,-28.184341551463234
-2024,RB,rush_att,Top,3,Jaheim Bell,Florida State,-31.50582339889415
+2024,RB,rush_att,Top,1,Rasheen Ali,Marshall (WV),-25.9501390724409
+2024,RB,rush_att,Top,2,Braelon Allen,Wisconsin,-28.184341551463238
+2024,RB,rush_att,Top,3,Jaheim Bell,Florida State,-31.505823398894158
 2024,RB,rush_att,Top,4,Will Shipley,Clemson,-37.06254667830143
 2024,RB,rush_att,Top,5,Jase McClellan,Alabama,-39.18285846458075
 2024,RB,rush_td,Bottom,1,Michael Wiley,Arizona,-69.29319704412255
@@ -234,69 +234,69 @@ year,position,stat,ranking,rank,name,college,predicted_score
 2024,RB,rush_td,Bottom,3,MarShawn Lloyd,Southern California,-68.74459355280723
 2024,RB,rush_td,Bottom,4,Bucky Irving,Oregon,-64.24534134222472
 2024,RB,rush_td,Bottom,5,Jawhar Jordan,Louisville,-63.437480733843564
-2024,RB,rush_td,Top,1,Jaheim Bell,Florida State,-25.614179043831236
-2024,RB,rush_td,Top,2,Braelon Allen,Wisconsin,-25.741324122122432
-2024,RB,rush_td,Top,3,Rasheen Ali,Marshall (WV),-34.03447000142415
+2024,RB,rush_td,Top,1,Jaheim Bell,Florida State,-25.614179043831243
+2024,RB,rush_td,Top,2,Braelon Allen,Wisconsin,-25.741324122122425
+2024,RB,rush_td,Top,3,Rasheen Ali,Marshall (WV),-34.03447000142414
 2024,RB,rush_td,Top,4,Kendall Milton,Georgia,-37.06901925339187
 2024,RB,rush_td,Top,5,Jase McClellan,Alabama,-38.586923354273495
-2024,RB,rush_yds,Bottom,1,Michael Wiley,Arizona,-67.44018123543549
+2024,RB,rush_yds,Bottom,1,Michael Wiley,Arizona,-67.4401812354355
 2024,RB,rush_yds,Bottom,2,MarShawn Lloyd,Southern California,-65.30194878245238
-2024,RB,rush_yds,Bottom,3,Keilan Robinson,Texas,-64.53556151094563
+2024,RB,rush_yds,Bottom,3,Keilan Robinson,Texas,-64.53556151094561
 2024,RB,rush_yds,Bottom,4,Jonathon Brooks,Texas,-63.032108894491074
 2024,RB,rush_yds,Bottom,5,Trey Benson,Florida State,-61.380957305805275
 2024,RB,rush_yds,Top,1,Rasheen Ali,Marshall (WV),-28.743596518563507
 2024,RB,rush_yds,Top,2,Braelon Allen,Wisconsin,-30.63686170683186
 2024,RB,rush_yds,Top,3,Jaheim Bell,Florida State,-32.29840944164543
-2024,RB,rush_yds,Top,4,Will Shipley,Clemson,-39.14308549821729
-2024,RB,rush_yds,Top,5,Kendall Milton,Georgia,-40.69264160484559
+2024,RB,rush_yds,Top,4,Will Shipley,Clemson,-39.14308549821728
+2024,RB,rush_yds,Top,5,Kendall Milton,Georgia,-40.6926416048456
 2024,TE,pro_bowls,Bottom,1,Brevyn Spann-Ford,Minnesota,-90.4327579710716
 2024,TE,pro_bowls,Bottom,2,Erick All,Iowa,-89.68234100195778
 2024,TE,pro_bowls,Bottom,3,A.J. Barner,Michigan,-88.71705921833606
 2024,TE,pro_bowls,Bottom,4,Jack Westover,Washington,-82.23874582303196
 2024,TE,pro_bowls,Bottom,5,Jared Wiley,Texas Christian,-72.45156712836183
-2024,TE,pro_bowls,Top,1,Ben Sinnott,Kansas State,36.00645511473682
-2024,TE,pro_bowls,Top,2,Brock Bowers,Georgia,31.55218867666349
-2024,TE,pro_bowls,Top,3,Theo Johnson,Penn State,30.197758981172797
-2024,TE,pro_bowls,Top,4,Tanner McLachlan,Arizona,13.707506341669472
-2024,TE,pro_bowls,Top,5,Tip Reiman,Illinois,-11.802987465779118
+2024,TE,pro_bowls,Top,1,Ben Sinnott,Kansas State,36.006455114736795
+2024,TE,pro_bowls,Top,2,Brock Bowers,Georgia,31.552188676663476
+2024,TE,pro_bowls,Top,3,Theo Johnson,Penn State,30.19775898117281
+2024,TE,pro_bowls,Top,4,Tanner McLachlan,Arizona,13.707506341669486
+2024,TE,pro_bowls,Top,5,Tip Reiman,Illinois,-11.802987465779125
 2024,TE,rec,Bottom,1,Brevyn Spann-Ford,Minnesota,-55.1648481942986
 2024,TE,rec,Bottom,2,Erick All,Iowa,-51.677498400444335
 2024,TE,rec,Bottom,3,Devin Culp,Washington,-45.68951698306973
-2024,TE,rec,Bottom,4,A.J. Barner,Michigan,-45.47371428567738
-2024,TE,rec,Bottom,5,JaTavion Sanders,Texas,-40.043427365097926
-2024,TE,rec,Top,1,Ben Sinnott,Kansas State,8.671607278765109
+2024,TE,rec,Bottom,4,A.J. Barner,Michigan,-45.473714285677374
+2024,TE,rec,Bottom,5,JaTavion Sanders,Texas,-40.04342736509792
+2024,TE,rec,Top,1,Ben Sinnott,Kansas State,8.671607278765102
 2024,TE,rec,Top,2,Brock Bowers,Georgia,3.716224360931186
 2024,TE,rec,Top,3,Theo Johnson,Penn State,2.5089460411371434
-2024,TE,rec,Top,4,Tanner McLachlan,Arizona,-3.8660734775651875
-2024,TE,rec,Top,5,Tip Reiman,Illinois,-25.45843062231946
-2024,TE,rec_td,Bottom,1,Tanner McLachlan,Arizona,-17.36921150012454
-2024,TE,rec_td,Bottom,2,Brock Bowers,Georgia,-9.277999267261304
+2024,TE,rec,Top,4,Tanner McLachlan,Arizona,-3.8660734775651946
+2024,TE,rec,Top,5,Tip Reiman,Illinois,-25.458430622319465
+2024,TE,rec_td,Bottom,1,Tanner McLachlan,Arizona,-17.369211500124532
+2024,TE,rec_td,Bottom,2,Brock Bowers,Georgia,-9.277999267261308
 2024,TE,rec_td,Bottom,3,Ben Sinnott,Kansas State,-2.45646466719878
-2024,TE,rec_td,Bottom,4,JaTavion Sanders,Texas,0.9958737874566097
-2024,TE,rec_td,Bottom,5,Jack Westover,Washington,1.7976307724094305
+2024,TE,rec_td,Bottom,4,JaTavion Sanders,Texas,0.9958737874566133
+2024,TE,rec_td,Bottom,5,Jack Westover,Washington,1.7976307724094251
 2024,TE,rec_td,Top,1,Brevyn Spann-Ford,Minnesota,47.803974430240785
 2024,TE,rec_td,Top,2,Jared Wiley,Texas Christian,40.47551569046064
-2024,TE,rec_td,Top,3,Dallin Holker,Colorado State,34.18063751054274
+2024,TE,rec_td,Top,3,Dallin Holker,Colorado State,34.180637510542745
 2024,TE,rec_td,Top,4,Devin Culp,Washington,32.50204646006347
 2024,TE,rec_td,Top,5,A.J. Barner,Michigan,29.569609214315236
-2024,TE,rec_yds,Bottom,1,Brevyn Spann-Ford,Minnesota,-57.56882376639116
-2024,TE,rec_yds,Bottom,2,Erick All,Iowa,-53.734601543167905
+2024,TE,rec_yds,Bottom,1,Brevyn Spann-Ford,Minnesota,-57.56882376639117
+2024,TE,rec_yds,Bottom,2,Erick All,Iowa,-53.7346015431679
 2024,TE,rec_yds,Bottom,3,A.J. Barner,Michigan,-48.776459471526906
 2024,TE,rec_yds,Bottom,4,Devin Culp,Washington,-47.210022619558785
 2024,TE,rec_yds,Bottom,5,JaTavion Sanders,Texas,-42.28061456375086
-2024,TE,rec_yds,Top,1,Ben Sinnott,Kansas State,9.608523678730784
+2024,TE,rec_yds,Top,1,Ben Sinnott,Kansas State,9.60852367873077
 2024,TE,rec_yds,Top,2,Theo Johnson,Penn State,4.427681159507856
-2024,TE,rec_yds,Top,3,Brock Bowers,Georgia,3.829973284270288
+2024,TE,rec_yds,Top,3,Brock Bowers,Georgia,3.829973284270281
 2024,TE,rec_yds,Top,4,Tanner McLachlan,Arizona,-2.926968347351597
-2024,TE,rec_yds,Top,5,Tip Reiman,Illinois,-25.210140342437406
+2024,TE,rec_yds,Top,5,Tip Reiman,Illinois,-25.210140342437413
 2024,WR,pro_bowls,Bottom,1,Devaughn Vele,Utah,-94.17416869049512
 2024,WR,pro_bowls,Bottom,2,Cornelius Johnson,Michigan,-87.78528475493442
-2024,WR,pro_bowls,Bottom,3,JhaQuan Jackson,Tulane (LA),-87.09568742012024
+2024,WR,pro_bowls,Bottom,3,JhaQuan Jackson,Tulane (LA),-87.09568742012026
 2024,WR,pro_bowls,Bottom,4,Jamari Thrash,Louisville,-86.58490051868026
 2024,WR,pro_bowls,Bottom,5,Jermaine Burton,Alabama,-86.14175354095711
-2024,WR,pro_bowls,Top,1,Marvin Harrison,Ohio State,40.55962494908494
-2024,WR,pro_bowls,Top,2,Johnny Wilson,Florida State,22.082736420316472
-2024,WR,pro_bowls,Top,3,Ryan Flournoy,Southeast Missouri State,-0.024938027962498666
+2024,WR,pro_bowls,Top,1,Marvin Harrison,Ohio State,40.55962494908493
+2024,WR,pro_bowls,Top,2,Johnny Wilson,Florida State,22.082736420316515
+2024,WR,pro_bowls,Top,3,Ryan Flournoy,Southeast Missouri State,-0.024938027962484455
 2024,WR,pro_bowls,Top,4,Malik Nabers,Louisiana State,-0.5729724937941185
 2024,WR,pro_bowls,Top,5,Rome Odunze,Washington,-0.6809062504539867
 2024,WR,rec,Bottom,1,Devaughn Vele,Utah,-70.67484414814068
@@ -307,25 +307,25 @@ year,position,stat,ranking,rank,name,college,predicted_score
 2024,WR,rec,Top,1,Marvin Harrison,Ohio State,-6.377019359570021
 2024,WR,rec,Top,2,Rome Odunze,Washington,-14.651914729502238
 2024,WR,rec,Top,3,Ryan Flournoy,Southeast Missouri State,-17.09589818165927
-2024,WR,rec,Top,4,Malik Nabers,Louisiana State,-18.861572844144515
-2024,WR,rec,Top,5,Johnny Wilson,Florida State,-26.73248429725892
-2024,WR,rec_td,Bottom,1,Xavier Worthy,Texas,-3.08444938713842
-2024,WR,rec_td,Bottom,2,Xavier Weaver,Colorado,1.4688945215857103
-2024,WR,rec_td,Bottom,3,Malik Nabers,Louisiana State,4.4073923353244595
+2024,WR,rec,Top,4,Malik Nabers,Louisiana State,-18.86157284414452
+2024,WR,rec,Top,5,Johnny Wilson,Florida State,-26.732484297258914
+2024,WR,rec_td,Bottom,1,Xavier Worthy,Texas,-3.0844493871384486
+2024,WR,rec_td,Bottom,2,Xavier Weaver,Colorado,1.4688945215857245
+2024,WR,rec_td,Bottom,3,Malik Nabers,Louisiana State,4.407392335324474
 2024,WR,rec_td,Bottom,4,Lideatrick Griffin,Mississippi State,6.605610687185347
 2024,WR,rec_td,Bottom,5,Isaiah Williams,Illinois,8.34776333873208
 2024,WR,rec_td,Top,1,Devaughn Vele,Utah,292.64680818010277
 2024,WR,rec_td,Top,2,Xavier Legette,South Carolina,269.6537340606384
 2024,WR,rec_td,Top,3,Cornelius Johnson,Michigan,268.8943951522464
 2024,WR,rec_td,Top,4,Jermaine Burton,Alabama,248.5168943340889
-2024,WR,rec_td,Top,5,Bub Means,Pittsburgh,242.94284293433972
+2024,WR,rec_td,Top,5,Bub Means,Pittsburgh,242.94284293433975
 2024,WR,rec_yds,Bottom,1,Devaughn Vele,Utah,-71.933682658355
-2024,WR,rec_yds,Bottom,2,Jamari Thrash,Louisville,-69.38187982335788
+2024,WR,rec_yds,Bottom,2,Jamari Thrash,Louisville,-69.38187982335786
 2024,WR,rec_yds,Bottom,3,Cornelius Johnson,Michigan,-63.92983243411016
 2024,WR,rec_yds,Bottom,4,Xavier Legette,South Carolina,-63.31160286530932
 2024,WR,rec_yds,Bottom,5,Javon Baker,Central Florida,-62.85344509023907
 2024,WR,rec_yds,Top,1,Marvin Harrison,Ohio State,-7.698615482854237
-2024,WR,rec_yds,Top,2,Rome Odunze,Washington,-13.842748008490126
+2024,WR,rec_yds,Top,2,Rome Odunze,Washington,-13.842748008490119
 2024,WR,rec_yds,Top,3,Ryan Flournoy,Southeast Missouri State,-16.920352083800964
-2024,WR,rec_yds,Top,4,Malik Nabers,Louisiana State,-20.49819670305449
+2024,WR,rec_yds,Top,4,Malik Nabers,Louisiana State,-20.498196703054482
 2024,WR,rec_yds,Top,5,Johnny Wilson,Florida State,-27.081973115576986
