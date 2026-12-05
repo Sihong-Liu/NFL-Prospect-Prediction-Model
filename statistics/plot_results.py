@@ -1,4 +1,4 @@
-"""Plot test-set comparisons, feature importance, and 2024 scout rank agreement."""
+"""Plot test-set comparisons, feature importance, and annual scout rank agreement."""
 import argparse
 from pathlib import Path
 
@@ -8,6 +8,8 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 import pandas as pd
+
+from compare_rankings import EXPECTED_COUNTS
 
 
 def plot_comparison(path, output, top_k):
@@ -53,27 +55,36 @@ SCOUT_MODELS = {
     "logistic_rank": "Kevin \u2013 Logistic",
     "cole_rank": "Cole \u2013 Production",
 }
+CORRELATION_COLUMNS = {model: model.replace("_rank", "_spearman") for model in SCOUT_MODELS}
 
 
-def scout_comparison_table(data):
-    """Validate the 2024 cohort and compare supplied ranks within each position."""
+def scout_comparison_table(data, year=2024, expected_count=231):
+    """Validate one annual cohort and compare supplied ranks within each position."""
     rank_columns = ["draft_rank", *SCOUT_MODELS]
     required = ["year", "position", "name", *rank_columns]
     missing = set(required) - set(data.columns)
     if missing:
         raise ValueError(f"Missing scout comparison columns: {', '.join(sorted(missing))}.")
-    if not pd.to_numeric(data["year"], errors="coerce").eq(2024).all():
-        raise ValueError("Scout comparison requires only year 2024, with no missing years.")
+    if not pd.to_numeric(data["year"], errors="coerce").eq(year).all():
+        raise ValueError(f"Scout comparison requires only year {year}, with no missing years.")
     for column in ["position", "name"]:
         if data[column].isna().any() or data[column].str.strip().eq("").any():
             raise ValueError(f"Scout comparison contains missing or blank {column} values.")
-    names = data["name"].str.strip().str.casefold()
-    if names.duplicated().any():
-        duplicates = data.loc[names.duplicated(keep=False), "name"].unique()
+    if "player_id" in data:
+        identities = data["player_id"].astype("string").str.strip()
+        if identities.isna().any() or identities.eq("").any():
+            raise ValueError("Missing player IDs in scout comparison.")
+    else:
+        identities = data["name"].str.strip().str.casefold()
+    if identities.duplicated().any():
+        duplicates = data.loc[identities.duplicated(keep=False), "name"].unique()
         raise ValueError(f"Duplicate players in scout comparison: {', '.join(duplicates)}.")
-    if len(data) != 231 or data["position"].nunique() != 8:
+    if "draft_pick" in data and (data["draft_pick"].isna().any()
+                                 or data["draft_pick"].duplicated().any()):
+        raise ValueError(f"Missing or duplicate actual draft picks for {year}.")
+    if len(data) != expected_count or data["position"].nunique() != 8:
         raise ValueError(
-            "Expected 231 players and 8 positions for 2024; "
+            f"Expected {expected_count} players and 8 positions for {year}; "
             f"found {len(data)} players and {data['position'].nunique()} positions."
         )
     ranks = data[rank_columns].apply(pd.to_numeric, errors="coerce")
@@ -97,6 +108,15 @@ def scout_comparison_table(data):
 
 def plot_scout_comparison(path, output):
     table = scout_comparison_table(pd.read_csv(path))
+    draw_scout_heatmap(table, output, "Agreement with NFL Draft Order by Position (2024)")
+    print("Validated 2024 scout comparison: 231 players, 8 positions; no missing ranks or duplicate players.")
+    print(table.rename(columns=SCOUT_MODELS).to_string(float_format=lambda value: f"{value:.4f}",
+                                                     na_rep="N/A"))
+    print(f"Saved {output}")
+
+
+def draw_scout_heatmap(table, output, title, valid_years=None):
+    """Share the exact same palette and -1/0/1 normalization across both plots."""
     values = table[list(SCOUT_MODELS)].to_numpy(dtype=float)
     fig, ax = plt.subplots(figsize=(10, 6.8), layout="constrained")
     cmap = plt.get_cmap("RdBu").copy()
@@ -107,7 +127,7 @@ def plot_scout_comparison(path, output):
     ax.set_yticks(range(len(table)),
                   labels=[f"{position} (n={int(n)})" for position, n in table["n"].items()],
                   fontsize=11)
-    ax.set(title="Agreement with NFL Draft Order by Position (2024)", ylabel="Position")
+    ax.set(title=title, ylabel="Position")
     ax.set_title(ax.get_title(), fontsize=14, pad=16)
     ax.tick_params(axis="both", length=0, pad=10)
     ax.set_xticks(np.arange(len(SCOUT_MODELS) + 1) - 0.5, minor=True)
@@ -120,16 +140,72 @@ def plot_scout_comparison(path, output):
         for column in range(len(SCOUT_MODELS)):
             value = values[row, column]
             label = "N/A" if pd.isna(value) else f"{value:.2f}"
+            if valid_years is not None and valid_years.iloc[row, column] < 5:
+                label += f"\n({int(valid_years.iloc[row, column])}/5 years)"
             color = "white" if pd.notna(value) and abs(value) >= 0.6 else "#202020"
             ax.text(column, row, label, ha="center", va="center", color=color, fontsize=12)
     colorbar = fig.colorbar(heatmap, ax=ax, ticks=[-1, -0.5, 0, 0.5, 1], pad=0.04)
-    colorbar.set_label("Spearman rank correlation", labelpad=12)
+    colorbar.set_label("Spearman rank correlation" if valid_years is None
+                       else "Mean annual Spearman correlation", labelpad=12)
+    if valid_years is not None:
+        fig.supxlabel("Equal weight per year; n = total matched drafted players. "
+                      "Cells with fewer than 5 valid years show the count.", fontsize=9)
     fig.savefig(output, dpi=200, bbox_inches="tight")
     plt.close(fig)
-    print("Validated 2024 scout comparison: 231 players, 8 positions; no missing ranks or duplicate players.")
-    print(table.rename(columns=SCOUT_MODELS).to_string(float_format=lambda value: f"{value:.4f}",
-                                                     na_rep="N/A"))
-    print(f"Saved {output}")
+
+
+def annual_scout_comparison_table(data):
+    """Calculate each year/position independently; do not pool annual ranks."""
+    if set(data["year"].unique()) != set(EXPECTED_COUNTS):
+        raise ValueError("The five-year comparison requires exactly 2020 through 2024.")
+    tables = []
+    for year, count in EXPECTED_COUNTS.items():
+        table = scout_comparison_table(data.loc[data["year"].eq(year)], year, count).reset_index()
+        table.insert(0, "year", year)
+        tables.append(table)
+    return pd.concat(tables, ignore_index=True).rename(columns=CORRELATION_COLUMNS)
+
+
+def mean_annual_scout_comparison(annual):
+    if annual.duplicated(["year", "position"]).any():
+        raise ValueError("Each year/position must have exactly one annual coefficient row.")
+    columns = list(CORRELATION_COLUMNS.values())
+    groups = annual.groupby("position", sort=True)
+    # Each row is one year, so mean() weights years equally, not by cohort size.
+    means = groups[columns].mean()
+    valid = groups[columns].count()
+    summary = groups["n"].sum().to_frame().join(means)
+    for column in columns:
+        summary[column.replace("_spearman", "_valid_years")] = valid[column]
+    return summary, valid
+
+
+def plot_scout_comparison_multiyear(path, output_dir, reference):
+    data = pd.read_csv(path)
+    annual = annual_scout_comparison_table(data)
+    old = scout_comparison_table(pd.read_csv(reference))
+    new = annual.loc[annual["year"].eq(2024)].set_index("position")
+    new_values = new[list(CORRELATION_COLUMNS.values())].to_numpy()
+    old_values = old.loc[new.index, list(SCOUT_MODELS)].to_numpy()
+    if (not new["n"].equals(old.loc[new.index, "n"])
+            or not np.array_equal(new_values.round(2), old_values.round(2), equal_nan=True)):
+        raise ValueError("2024 does not match the existing comparison at two decimals; "
+                         "check cohort identities, filtering, and score ranks before plotting.")
+    print("2024: all 24 coefficients match the existing comparison at two decimals.")
+    summary, valid = mean_annual_scout_comparison(annual)
+    annual_path = output_dir / "scout_comparison_annual_2020_2024.csv"
+    summary_path = output_dir / "scout_comparison_mean_2020_2024.csv"
+    image_path = output_dir / "scout_comparison_2020_2024.png"
+    annual.to_csv(annual_path, index=False, na_rep="N/A")
+    summary.to_csv(summary_path, index_label="position", na_rep="N/A")
+    draw_scout_heatmap(
+        summary.rename(columns={value: key for key, value in CORRELATION_COLUMNS.items()}),
+        image_path,
+        "Agreement with NFL Draft Order by Position (2020\u20132024)\n"
+        "Mean Annual Spearman Correlation", valid_years=valid)
+    print(summary.to_string(float_format=lambda value: f"{value:.4f}", na_rep="N/A"))
+    for output in [annual_path, summary_path, image_path]:
+        print(f"Saved {output}")
 
 
 def main():
@@ -140,11 +216,16 @@ def main():
                         help="CSV columns: model, feature, importance, and optional position.")
     parser.add_argument("--scout-comparison", type=Path,
                         help="2024 CSV: year, position, name, draft_rank, tree_rank, logistic_rank, cole_rank.")
+    parser.add_argument("--scout-comparison-multiyear", type=Path,
+                        help="Verified player comparison CSV covering 2020-2024.")
+    parser.add_argument("--scout-reference", type=Path,
+                        default=Path(__file__).with_name("comparison_2024.csv"),
+                        help="Existing 2024 comparison used to check all 24 correlations.")
     parser.add_argument("--top-k", type=int, default=20)
     parser.add_argument("--output-dir", type=Path, default=Path("figures"))
     args = parser.parse_args()
-    if not (args.comparison or args.importance or args.scout_comparison):
-        parser.error("Pass --comparison, --importance, and/or --scout-comparison.")
+    if not (args.comparison or args.importance or args.scout_comparison or args.scout_comparison_multiyear):
+        parser.error("Pass --comparison, --importance, --scout-comparison, or --scout-comparison-multiyear.")
     if args.top_k < 1:
         parser.error("--top-k must be positive.")
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -154,6 +235,8 @@ def main():
         plot_importance(args.importance, args.output_dir / "feature_importance.png")
     if args.scout_comparison:
         plot_scout_comparison(args.scout_comparison, args.output_dir / "scout_comparison_2024.png")
+    if args.scout_comparison_multiyear:
+        plot_scout_comparison_multiyear(args.scout_comparison_multiyear, args.output_dir, args.scout_reference)
 
 
 if __name__ == "__main__":
