@@ -1,0 +1,3 @@
+year,players,successful_players,k,tree_proba_top_k_hits,logistic_proba_top_k_hits,scout_score_top_k_hits
+2018,230,57,20,10,10,17
+2019,222,42,20,7,4,16
