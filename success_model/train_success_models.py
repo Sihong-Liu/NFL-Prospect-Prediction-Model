@@ -4,11 +4,12 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-from success_models.data import FEATURES, LABEL, POSITIONS, load_labeled, split_groups
+from success_models.data import DEFAULT_DATA_PATH, FEATURES, LABEL, POSITIONS, load_labeled, split_groups
 from success_models.evaluation import compare_full_class, compare_within_position, scout_score
 from success_models.modeling import best_spec, feature_importance, fit_final, tune_position
 
 ID_COLUMNS = ["player_id", "name", "year", "simple_pos", "drafted", "draft_pick", LABEL]
+PROJECT_DIR = Path(__file__).resolve().parent
 
 
 def score(frame, tree_model, logistic_model):
@@ -88,8 +89,8 @@ def main(data_path, output_dir, model_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train per-position success models and compare with draft order.")
-    parser.add_argument("--data", type=Path, default=Path("nfl_data_labeled.csv"))
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/success_models"))
-    parser.add_argument("--model-dir", type=Path, default=Path("models/success"))
+    parser.add_argument("--data", type=Path, default=DEFAULT_DATA_PATH)
+    parser.add_argument("--output-dir", type=Path, default=PROJECT_DIR / "outputs")
+    parser.add_argument("--model-dir", type=Path, default=PROJECT_DIR / "models")
     args = parser.parse_args()
     main(args.data, args.output_dir, args.model_dir)

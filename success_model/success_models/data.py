@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 LABEL = "successful"
+DEFAULT_DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "processed" / "nfl_data_labeled.csv"
 
 POSITIONS = ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "ST"]
 
@@ -27,7 +28,7 @@ EXCLUDED = {
 GRADED_GROUPS = ["train", "tune", "test"]
 
 
-def load_labeled(path="nfl_data_labeled.csv"):
+def load_labeled(path=DEFAULT_DATA_PATH):
     df = pd.read_csv(Path(path))
     missing = [column for column in FEATURES + [LABEL, "group", "simple_pos", "drafted", "draft_pick", "year"]
                if column not in df.columns]
