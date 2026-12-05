@@ -6,6 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
+from matplotlib.ticker import MaxNLocator, PercentFormatter
 import numpy as np
 import pandas as pd
 
@@ -28,6 +29,51 @@ def plot_comparison(path, output, top_k):
     plt.close(ax.figure)
 
 
+def plot_test_precision(path, output):
+    """Plot the exported full-class test hits divided by the CSV's k (20)."""
+    models = {
+        "tree_proba_top_k_hits": "Tree",
+        "logistic_proba_top_k_hits": "Logistic Regression",
+        "scout_score_top_k_hits": "Draft Order",
+    }
+    data = pd.read_csv(path)
+    required = ["year", "k", *models]
+    missing = set(required) - set(data.columns)
+    if missing:
+        raise ValueError(f"Missing test precision columns: {', '.join(sorted(missing))}.")
+    data = data[required].apply(pd.to_numeric, errors="coerce").sort_values("year")
+    if data["year"].tolist() != [2018, 2019] or not data["k"].eq(20).all():
+        raise ValueError("Supply exactly one row each for 2018 and 2019, with k=20.")
+    hits = data[list(models)]
+    if (not np.isfinite(hits.to_numpy(dtype=float)).all()
+            or not hits.ge(0).all().all() or not hits.le(data["k"], axis=0).all().all()
+            or not hits.mod(1).eq(0).all().all()):
+        raise ValueError("Top-k hits must be finite integer counts between 0 and k.")
+    precision = hits.div(data["k"], axis=0)
+    fig, ax = plt.subplots(figsize=(9, 5.5), layout="constrained")
+    x = np.arange(len(data))
+    width = 0.23
+    for i, (column, label) in enumerate(models.items()):
+        bars = ax.bar(x + (i - 1) * width, precision[column], width=width,
+                      label=label, color=["#3574A6", "#278A83", "#D68A35"][i])
+        ax.bar_label(bars, labels=[f"{int(hit)}/{int(k)}" for hit, k in zip(hits[column], data["k"])],
+                     padding=4, fontsize=11)
+    ax.set_xticks(x, labels=data["year"].astype(int).astype(str))
+    ax.set(xlabel="Draft year", ylabel="Precision@20", ylim=(0, 1))
+    ax.set_title("Test-set Precision@20 (2018\u20132019)", fontsize=15, pad=46)
+    ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
+    ax.set_yticks(np.linspace(0, 1, 6))
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=0.25)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncols=3, frameon=False)
+    fig.savefig(output, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    report = precision.rename(columns=models).set_axis(data["year"].astype(int), axis="index")
+    print(report.to_string(float_format=lambda value: f"{value:.0%}"))
+    print(f"Saved {output}")
+
+
 def plot_importance(path, output):
     data = pd.read_csv(path)
     groups = ["model"]
@@ -48,6 +94,66 @@ def plot_importance(path, output):
     fig.tight_layout()
     fig.savefig(output, dpi=200, bbox_inches="tight")
     plt.close(fig)
+
+
+def plot_position_importance(path, output_dir):
+    """Plot top-five tree importances and signed logistic coefficients by position."""
+    data = pd.read_csv(path)
+    positions = ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "ST"]
+    metrics = ["tree_importance", "logistic_coefficient"]
+    missing = set(["position", "feature", *metrics]) - set(data.columns)
+    if missing:
+        raise ValueError(f"Missing position importance columns: {', '.join(sorted(missing))}.")
+    if data[["position", "feature"]].isna().any().any() or data["feature"].str.strip().eq("").any():
+        raise ValueError("Feature names and positions must not be missing or blank.")
+    counts = data.groupby("position")["feature"].nunique()
+    if (set(counts.index) != set(positions) or not counts.eq(32).all()
+            or data.duplicated(["position", "feature"]).any()):
+        raise ValueError("Expected exactly 9 positions, each with 32 unique feature rows.")
+    data[metrics] = data[metrics].apply(pd.to_numeric, errors="coerce")
+    if not np.isfinite(data[metrics].to_numpy(dtype=float)).all() or data["tree_importance"].lt(0).any():
+        raise ValueError("Importances/coefficients must be finite; tree importances must be nonnegative.")
+    print("Validated feature importance: 9 positions x 32 features = 288 rows; no duplicates or missing values.")
+    configurations = [
+        ("tree_importance", "Top 5 Tree Features by Position",
+         "Ranked by tree importance; largest first.", "Tree feature importance",
+         "tree_top5_features_by_position.png"),
+        ("logistic_coefficient", "Top 5 Logistic Regression Features by Position",
+         "Selected by absolute coefficient; signed values shown. Blue = positive; orange = negative.",
+         "Logistic regression coefficient", "logistic_top5_features_by_position.png"),
+    ]
+    for metric, title, subtitle, xlabel, filename in configurations:
+        signed = metric == "logistic_coefficient"
+        fig, axes = plt.subplots(3, 3, figsize=(18, 11.5), layout="constrained")
+        fig.suptitle(f"{title}\n{subtitle}", fontsize=16)
+        for ax, position in zip(axes.flat, positions):
+            group = data.loc[data["position"].eq(position)]
+            selection = group[metric].abs() if signed else group[metric]
+            top = group.assign(_selection=selection).sort_values(
+                ["_selection", "feature"], ascending=[False, True]).head(5)
+            colors = ["#D68A35" if signed and value < 0 else "#3574A6" for value in top[metric]]
+            bars = ax.barh(np.arange(5), top[metric], color=colors, height=0.66)
+            ax.set_yticks(np.arange(5), labels=top["feature"], fontsize=10.5)
+            ax.invert_yaxis()
+            ax.bar_label(bars, labels=[f"{value:+.3f}" if signed else f"{value:.3f}"
+                                      for value in top[metric]], padding=4, fontsize=10)
+            limit = max(top[metric].abs().max(), 0.01) * 1.35
+            ax.set_xlim((-limit if signed else 0), limit)
+            if signed:
+                ax.axvline(0, color="#333333", linewidth=1)
+            ax.set(title=position, xlabel=xlabel)
+            ax.set_title(position, fontsize=13, fontweight="bold")
+            ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
+            ax.tick_params(axis="x", labelsize=10)
+            ax.tick_params(axis="y", length=0)
+            ax.set_axisbelow(True)
+            ax.grid(axis="x", alpha=0.2)
+            ax.spines[["top", "right", "left"]].set_visible(False)
+        fig.supxlabel("Panels use independent x-axis scales.", fontsize=10)
+        output = output_dir / filename
+        fig.savefig(output, dpi=200, bbox_inches="tight")
+        plt.close(fig)
+        print(f"Saved {output}")
 
 
 SCOUT_MODELS = {
@@ -212,8 +318,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--comparison", type=Path,
                         help="CSV columns: year, method, top_k, successful_in_top_k.")
+    parser.add_argument("--test-precision", type=Path,
+                        help="Full-class 2018/2019 comparison CSV with k=20 and model top-k hit counts.")
     parser.add_argument("--importance", type=Path,
                         help="CSV columns: model, feature, importance, and optional position.")
+    parser.add_argument("--position-importance", type=Path,
+                        help="9-position CSV: position, feature, tree_importance, logistic_coefficient.")
     parser.add_argument("--scout-comparison", type=Path,
                         help="2024 CSV: year, position, name, draft_rank, tree_rank, logistic_rank, cole_rank.")
     parser.add_argument("--scout-comparison-multiyear", type=Path,
@@ -224,15 +334,21 @@ def main():
     parser.add_argument("--top-k", type=int, default=20)
     parser.add_argument("--output-dir", type=Path, default=Path("figures"))
     args = parser.parse_args()
-    if not (args.comparison or args.importance or args.scout_comparison or args.scout_comparison_multiyear):
-        parser.error("Pass --comparison, --importance, --scout-comparison, or --scout-comparison-multiyear.")
+    if not (args.comparison or args.test_precision or args.importance or args.position_importance
+            or args.scout_comparison or args.scout_comparison_multiyear):
+        parser.error("Pass --comparison, --test-precision, --importance, --position-importance, "
+                     "--scout-comparison, or --scout-comparison-multiyear.")
     if args.top_k < 1:
         parser.error("--top-k must be positive.")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     if args.comparison:
         plot_comparison(args.comparison, args.output_dir / "model_vs_draft_order.png", args.top_k)
+    if args.test_precision:
+        plot_test_precision(args.test_precision, args.output_dir / "test_precision_at_20.png")
     if args.importance:
         plot_importance(args.importance, args.output_dir / "feature_importance.png")
+    if args.position_importance:
+        plot_position_importance(args.position_importance, args.output_dir)
     if args.scout_comparison:
         plot_scout_comparison(args.scout_comparison, args.output_dir / "scout_comparison_2024.png")
     if args.scout_comparison_multiyear:
