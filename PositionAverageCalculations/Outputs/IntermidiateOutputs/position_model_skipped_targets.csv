@@ -1,0 +1,3 @@
+position,stat,reason
+DB,tackles_solo,"No valid era-average labels in train, tune, and test; omitted from this model"
+LB,tackles_solo,"No valid era-average labels in train, tune, and test; omitted from this model"
