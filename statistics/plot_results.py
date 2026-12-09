@@ -157,9 +157,9 @@ def plot_position_importance(path, output_dir):
 
 
 SCOUT_MODELS = {
-    "tree_rank": "Kevin \u2013 Tree",
-    "logistic_rank": "Kevin \u2013 Logistic",
-    "cole_rank": "Cole \u2013 Production",
+    "tree_rank": "Tree",
+    "logistic_rank": "Logistic Regression",
+    "cole_rank": "Production",
 }
 CORRELATION_COLUMNS = {model: model.replace("_rank", "_spearman") for model in SCOUT_MODELS}
 
